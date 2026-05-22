@@ -8,13 +8,11 @@ import json
 import os
 from contextlib import asynccontextmanager
 from datetime import datetime
-from typing import Any, Optional
+from typing import Optional
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 load_dotenv()
@@ -38,7 +36,6 @@ def _is_emergency(text: str) -> bool:
     t = text.lower()
     return any(kw in t for kw in _EMERGENCY_KWS)
 import agents.orchestrator as orchestrator
-import agents.monitor_agent as monitor_agent
 
 
 # ── WebSocket connection manager ──────────────────────────────────────────────
