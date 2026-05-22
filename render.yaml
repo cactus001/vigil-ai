@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: vigil-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    disk:
+      name: vigil-db
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DB_PATH
+        value: /data/vigil.db

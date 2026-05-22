@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.egg-info/
+.venv/
+venv/
+
+# Database — seeded fresh on deploy
+db/vigil.db
+db/vigil.db-shm
+db/vigil.db-wal
+vigil.db
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Misc
+.DS_Store
+.claude/

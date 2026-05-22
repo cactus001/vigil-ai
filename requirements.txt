@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+streamlit
+langgraph
+langchain-core
+groq
+python-dotenv
